@@ -1069,7 +1069,11 @@
         </div>
         <button type="submit" class="btn btn-primary" style="align-self:flex-start;">إرسال الطلب</button>
         <p class="form-success" style="display:none;font-size:13.5px;color:var(--ink-2);">شكرًا لك، تم إرسال طلبك وسنرد عليك قريبًا.</p>
-        <p class="form-error" style="display:none;font-size:13.5px;color:var(--madder);">حصلت مشكلة أثناء الإرسال. حاول مرة أخرى أو اتصل بنا مباشرة.</p>
+        <p class="form-error" style="display:none;font-size:13.5px;color:var(--madder);">تعذّر إرسال النموذج الآن. رسالتك ما زالت محفوظة هنا، اضغط بالأسفل لإرسالها بطريقة أخرى.</p>
+        <div class="form-fallback" style="display:none;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" data-send="wa" href="https://wa.me/201287916000" target="_blank" rel="noopener">أرسل عبر واتساب</a>
+          <a class="btn btn-primary" data-send="mail" href="mailto:Info@elshams.org">أرسل بالبريد الإلكتروني</a>
+        </div>
       </form>
     </div>
     <div class="map-embed" data-reveal>
@@ -1155,18 +1159,25 @@
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const successMsg = contactForm.querySelector('.form-success');
       const errorMsg = contactForm.querySelector('.form-error');
+      const fallback = contactForm.querySelector('.form-fallback');
+      fallback.style.display = 'none';
       successMsg.style.display = 'none';
       errorMsg.style.display = 'none';
       const originalLabel = submitBtn.textContent;
       submitBtn.textContent = 'جارٍ الإرسال…';
       submitBtn.disabled = true;
+      // give up after 20s so the button never hangs when FormSubmit is slow
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 20000);
       try {
         const res = await fetch('https://formsubmit.co/ajax/gergis095@gmail.com', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(contactForm)
+          body: new FormData(contactForm),
+          signal: abort.signal
         });
-        if (res.ok) {
+        const reply = await res.json().catch(() => ({}));
+        if (res.ok && String(reply.success) !== 'false') {
           if (typeof window.gtag === 'function') { gtag('event', 'generate_lead', { form_language: 'ar', page_path: location.pathname }); }
           successMsg.style.display = 'block';
           submitBtn.textContent = 'تم الإرسال';
@@ -1175,9 +1186,19 @@
           throw new Error('Request failed');
         }
       } catch (err) {
+        // FormSubmit is down: let the visitor send the same details by WhatsApp or email
+        const data = new FormData(contactForm);
+        const labels = ['الاسم', 'الشركة', 'البريد الإلكتروني', 'الخدمة', 'التفاصيل'];
+        const lines = ['Name', 'Company', 'Email', 'Service', 'Message'].map((k, i) => labels[i] + ': ' + (data.get(k) || ''));
+        const text = encodeURIComponent(['مرحبًا شركة الشمس، أريد عرض سعر.', ...lines].join('\r\n'));
+        fallback.querySelector('[data-send="wa"]').href = 'https://wa.me/201287916000?text=' + text;
+        fallback.querySelector('[data-send="mail"]').href = 'mailto:Info@elshams.org?subject=' + encodeURIComponent('طلب عرض سعر من الموقع') + '&body=' + text;
         errorMsg.style.display = 'block';
+        fallback.style.display = 'flex';
         submitBtn.textContent = originalLabel;
         submitBtn.disabled = false;
+      } finally {
+        clearTimeout(timer);
       }
     });
   }
