@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://elshams.org/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://elshams.org/">
+<link rel="alternate" hreflang="ar" href="https://elshams.org/ar/">
 <link rel="alternate" hreflang="x-default" href="https://elshams.org/">
 <meta name="theme-color" content="#16233D">
   <link rel="icon" href="/Logo/favicon.ico" sizes="any">
@@ -44,9 +45,14 @@
       "name": "El Shams",
       "legalName": "El Shams for Dyeing Prep Printing Textiles and Ready Made Garment Industry",
       "alternateName": [
-        "El Shams for Dyeing Prep Printing Textiles and Ready Made Garment Industry",
+        "El Shams Textile",
+        "El Shams Textiles",
         "El Shams Dyeing, Printing & Finishing",
-        "El Shams Textiles"
+        "El Shams for Dyeing Prep Printing Textiles and Ready Made Garment Industry",
+        "شركة الشمس",
+        "مصنع الشمس",
+        "مصنع الشمس للصباغة والتجهيز",
+        "شركة الشمس للصباغة والطباعة والتجهيز"
       ],
       "url": "https://elshams.org/",
       "logo": {
@@ -115,6 +121,7 @@
       },
       "sameAs": [
         "https://www.facebook.com/ElShamsTextiles",
+        "https://www.linkedin.com/company/elshams",
         "https://maps.app.goo.gl/t4d25L9keVJM11H28"
       ],
       "hasCredential": [
@@ -164,20 +171,7 @@
           }
         ]
       },
-      "areaServed": [
-        {
-          "@type": "Country",
-          "name": "Egypt"
-        },
-        {
-          "@type": "Place",
-          "name": "Europe"
-        },
-        {
-          "@type": "Place",
-          "name": "Middle East"
-        }
-      ]
+      "areaServed": [{"@type": "Country", "name": "Egypt"}, {"@type": "Place", "name": "Europe"}, {"@type": "Place", "name": "Middle East"}, {"@type": "Country", "name": "Saudi Arabia"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Kuwait"}, {"@type": "Country", "name": "Qatar"}, {"@type": "Country", "name": "Bahrain"}, {"@type": "Country", "name": "Oman"}, {"@type": "Country", "name": "Jordan"}, {"@type": "Country", "name": "Iraq"}, {"@type": "Country", "name": "Lebanon"}, {"@type": "Country", "name": "Libya"}, {"@type": "Country", "name": "Algeria"}, {"@type": "Country", "name": "Tunisia"}, {"@type": "Country", "name": "Morocco"}]
     },
     {
       "@type": "LocalBusiness",
@@ -210,11 +204,23 @@
       "email": "Info@elshams.org",
       "sameAs": [
         "https://www.facebook.com/ElShamsTextiles",
+        "https://www.linkedin.com/company/elshams",
         "https://maps.app.goo.gl/t4d25L9keVJM11H28"
       ],
       "parentOrganization": {
         "@id": "https://elshams.org/#organization"
-      }
+      },
+      "alternateName": [
+        "El Shams Textile",
+        "El Shams Textiles",
+        "El Shams Dyeing, Printing & Finishing",
+        "El Shams for Dyeing Prep Printing Textiles and Ready Made Garment Industry",
+        "شركة الشمس",
+        "مصنع الشمس",
+        "مصنع الشمس للصباغة والتجهيز",
+        "شركة الشمس للصباغة والطباعة والتجهيز"
+      ],
+      "foundingDate": "1981"
     },
     {
       "@type": "WebSite",
@@ -708,6 +714,24 @@
 
   .cap-more{display:inline-block;margin-top:14px;font-weight:700;font-size:14.5px;color:#B23A2E;}
   .cap-more:hover{color:#E8A33D;}
+
+  /* language switch */
+  .lang-switch{display:inline-flex;align-items:center;padding:7px 14px;border:1.5px solid rgba(255,255,255,0.55);border-radius:999px;font-size:14px;font-weight:600;color:#FFFFFF;white-space:nowrap;transition:border-color .2s var(--ease),color .2s var(--ease);}
+  .lang-switch:hover{border-color:#F4C16B;color:#F4C16B;}
+  .lang-switch[lang="ar"]{font-family:'Noto Sans Arabic',sans-serif;}
+
+  /* header nav with more items: hamburger below 1100px */
+  nav.primary-nav{gap:22px;}
+  .nav-links a{white-space:nowrap;}
+  .nav-links{gap:22px;}
+  @media (max-width:1100px){
+    .nav-links{position:absolute;top:76px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;max-height:0;overflow:hidden;border-bottom:1px solid var(--line-on-dark);transition:max-height .3s var(--ease);}
+    .nav-links.open{max-height:520px;}
+    .nav-links a{padding:16px 28px;width:100%;display:block;}
+    .nav-links a::after{display:none;}
+    .menu-toggle{display:block;}
+  }
+  @media (max-width:560px){nav.primary-nav .btn-primary{display:none;}}
 </style>
 </head>
 <body>
@@ -721,11 +745,14 @@
     <nav class="primary-nav">
       <ul class="nav-links" id="navLinks">
         <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="/knitted-fabric-egypt/">Knitting</a></li>
+        <li><a href="/fabric-supplier-for-brands/">For brands</a></li>
         <li><a href="#process">Process</a></li>
-        <li><a href="#library">Color Library</a></li>
         <li><a href="#quality">Quality</a></li>
         <li><a href="#contact">Contact</a></li>
-      </ul>      <a href="#contact" class="btn btn-primary">Request a quote</a>
+      </ul>
+      <a href="/ar/" class="lang-switch" hreflang="ar" lang="ar">العربية</a>
+      <a href="#contact" class="btn btn-primary">Request a quote</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
@@ -740,7 +767,7 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1><span class="eyebrow">Textile dyeing, printing &amp; finishing factory in Egypt</span>Color, <em>finished</em> right.</h1>
-        <p class="lede">El Shams takes greige cloth — for textiles and ready-made garments alike — and dyes, prints and finishes it to a standard set by the customer. Founded by Mr. Shawky Mokhtar, who has led fabric manufacturing in Egypt for 45 years.</p>
+        <p class="lede">El Shams knits, dyes, prints and finishes knit fabric for clothing brands and garment factories, to a standard set by the customer. Founded by Mr. Shawky Mokhtar, who has led fabric manufacturing in Egypt for 45 years.</p>
         <div class="hero-ctas">
           <a href="#contact" class="btn btn-primary">Request a quote</a>
           <a href="#capabilities" class="btn btn-ghost-dark">See capabilities</a>
@@ -775,7 +802,7 @@
         <div data-reveal><div class="stat-num">70,000 m</div><div class="stat-label">Rotary printing per day</div></div>
         <div data-reveal><div class="stat-num">20 t</div><div class="stat-label">Knitting capacity per day</div></div>
         <div data-reveal><div class="stat-num">250 kg</div><div class="stat-label">Minimum order per colour</div></div>
-        <div data-reveal><div class="stat-num">№1</div><div class="stat-label">Among the Middle East's best-known dyehouses</div></div>
+        <div data-reveal><div class="stat-num">400+</div><div class="stat-label">People working at the mill</div></div>
       </div>
     </div>
   </section>
@@ -857,6 +884,18 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
     </div>
   </section>
 
+
+  <!-- WHO WE SUPPLY -->
+  <section id="who-we-supply">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" style="color:#B23A2E;display:block;margin-bottom:12px;">Who we supply</span>
+        <h2 style="font-size:clamp(26px,3.4vw,40px);line-height:1.12;margin-bottom:28px;">Brands, factories and Arab markets.</h2>
+      </div>
+      <div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"><div data-reveal style="background:#fff;border:1px solid var(--line-on-light);border-radius:14px;padding:26px;"><h3 style="font-size:21px;margin-bottom:8px;">Clothing brands</h3><p>Your own colours on jersey, rib, interlock and fleece, made in one mill.</p><a class="cap-more" href="/fabric-supplier-for-brands/">Fabric for brands &rarr;</a></div><div data-reveal style="background:#fff;border:1px solid var(--line-on-light);border-radius:14px;padding:26px;"><h3 style="font-size:21px;margin-bottom:8px;">Garment factories</h3><p>Buy finished rolls, or send us your own greige cloth to dye.</p><a class="cap-more" href="/commission-dyeing-egypt/">Commission dyeing &rarr;</a></div><div data-reveal style="background:#fff;border:1px solid var(--line-on-light);border-radius:14px;padding:26px;"><h3 style="font-size:21px;margin-bottom:8px;">Gulf and Arab countries</h3><p>Export orders from Saudi Arabia, the UAE and across the region.</p><a class="cap-more" href="/knit-fabric-export-arab-countries/">Arab markets &rarr;</a></div></div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process" class="process">
     <div class="wrap">
@@ -869,7 +908,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         <div class="proc-step" data-reveal>
           <div class="proc-num">01</div>
           <h3>Intake &amp; inspection</h3>
-          <p>Greige fabric is checked for weight, weave and shade consistency before it enters the line.</p>
+          <p>Greige fabric is checked for weight, knit structure and shade consistency before it enters the line.</p>
         </div>
         <div class="proc-step" data-reveal>
           <div class="proc-num">02</div>
@@ -966,7 +1005,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         </div>
         <div class="swatch-tile" style="background:#16233D;" tabindex="0">
           <span class="swatch-name">Indigo Night</span>
-          <div class="swatch-info">Vat<br>Denim cotton</div>
+          <div class="swatch-info">Vat<br>100% Cotton</div>
         </div>
         <div class="swatch-tile" style="background:#C97A3D;" tabindex="0">
           <span class="swatch-name">Saffron</span>
@@ -986,7 +1025,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         </div>
         <div class="swatch-tile" style="background:#5C5A2E;" tabindex="0">
           <span class="swatch-name">Olive Field</span>
-          <div class="swatch-info">Vat<br>Cotton twill</div>
+          <div class="swatch-info">Vat<br>100% Cotton</div>
         </div>
         <div class="swatch-tile" style="background:#A8552E;" tabindex="0">
           <span class="swatch-name">Clay</span>
@@ -1066,8 +1105,9 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         <h2 style="font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin-bottom:16px;">Tell us what you're running.</h2>
         <p>Send fabric specs, target shade and quantity — we'll come back with a lead time and a price, usually within two working days.</p>
         <ul class="contact-list">
-          <li><span class="label">Customer service</span>01066713166</li>
-           <li><span class="label">Commercial Manager</span>01287916000</li>
+          <li><span class="label">Customer service</span><a href="tel:+201066713166">01066713166</a></li>
+           <li><span class="label">Commercial Manager</span><a href="tel:+201287916000">01287916000</a></li>
+          <li><span class="label">Email</span><a href="mailto:Info@elshams.org">Info@elshams.org</a></li>
           <li><span class="label">Mill</span>10th of Ramadan, Industrial Zone B1, Pace (4) IXA4, Sharkia, Egypt — <a href="https://maps.app.goo.gl/t4d25L9keVJM11H28" target="_blank" rel="noopener" class="map-link-inline">get directions ↗</a></li>
         </ul>
       </div>
@@ -1096,7 +1136,8 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
               <option>Dyeing</option>
               <option>Printing</option>
               <option>Finishing</option>
-              <option>All three</option>
+              <option>Knitting</option>
+              <option>More than one</option>
             </select>
           </div>
         </div>
@@ -1129,18 +1170,20 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
       <ul class="footer-nav">
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="/fabric-dyeing-egypt/">Fabric dyeing</a></li>
+        <li><a href="/commission-dyeing-egypt/">Commission dyeing</a></li>
         <li><a href="/textile-printing-egypt/">Textile printing</a></li>
-        <li><a href="/fabric-finishing/">Fabric finishing</a></li>
+        <li><a href="/fabric-finishing/">Textile finishing</a></li>
+        <li><a href="/knitted-fabric-egypt/">Knitted fabric</a></li>
+        <li><a href="/fabric-supplier-for-brands/">For clothing brands</a></li>
+        <li><a href="/knit-fabric-export-arab-countries/">Gulf and Arab markets</a></li>
         <li><a href="/textile-manufacturer-egypt/">The factory</a></li>
-        <li><a href="/ar/sabgha-aqmesha/" hreflang="ar" lang="ar">صباغة أقمشة</a></li>
-        <li><a href="/ar/tebaa-aqmesha/" hreflang="ar" lang="ar">طباعة أقمشة</a></li>
-        <li><a href="/ar/tajheez-aqmesha/" hreflang="ar" lang="ar">تجهيز أقمشة</a></li>
+        <li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#library">Color Library</a></li>
         <li><a href="#quality">Quality</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="footer-social">
-          <a class="social-li" href="https://www.linkedin.com/in/gergis-shawky-9ba1a8238/" target="_blank" rel="noopener" aria-label="Connect with El Shams on LinkedIn">
+          <a class="social-li" href="https://www.linkedin.com/company/elshams" target="_blank" rel="noopener" aria-label="Connect with El Shams on LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.475-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
           <a class="social-fb" href="https://www.facebook.com/ElShamsTextiles" target="_blank" rel="noopener" aria-label="El Shams on Facebook">
@@ -1238,6 +1281,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
           body: new FormData(contactForm)
         });
         if (res.ok) {
+          if (typeof window.gtag === 'function') { gtag('event', 'generate_lead', { form_language: 'en', page_path: location.pathname }); }
           successMsg.style.display = 'block';
           submitBtn.textContent = 'Inquiry sent';
           contactForm.reset();
@@ -1253,5 +1297,8 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
   }
 </script>
 
+<!-- WhatsApp button -->
+<style>.wa-btn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#25D366;color:#0B2114;font-weight:700;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}.wa-btn:hover{background:#1FBE5A}.wa-btn svg{flex-shrink:0}@media (max-width:560px){.wa-btn{padding:14px;bottom:16px;inset-inline-end:16px}.wa-btn span{display:none}}</style>
+<a class="wa-btn" href="https://wa.me/201287916000?text=Hello%20El%20Shams%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener" aria-label="Chat with El Shams on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h0a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"/></svg><span>Chat on WhatsApp</span></a>
 </body>
 </html>
