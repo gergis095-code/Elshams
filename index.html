@@ -1112,9 +1112,10 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         </ul>
       </div>
       <form data-reveal id="contactForm">
-        <input type="hidden" name="_subject" value="New inquiry — El Shams website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="access_key" value="97923480-19fd-4687-8d94-abe876fb5122">
+        <input type="hidden" name="subject" value="New inquiry — El Shams website">
+        <input type="hidden" name="from_name" value="El Shams Website">
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <div>
             <label for="fname">Name</label>
@@ -1265,7 +1266,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
     });
   });
 
-  // contact form -> emails gergis095@gmail.com via FormSubmit
+  // contact form -> emails gergis095@gmail.com via Web3Forms
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -1280,14 +1281,16 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
       const originalLabel = submitBtn.textContent;
       submitBtn.textContent = 'Sending…';
       submitBtn.disabled = true;
-      // give up after 20s so the button never hangs when FormSubmit is slow
+      // give up after 20s so the button never hangs when the form service is slow
       const abort = new AbortController();
       const timer = setTimeout(() => abort.abort(), 20000);
       try {
-        const res = await fetch('https://formsubmit.co/ajax/gergis095@gmail.com', {
+        const payload = new FormData(contactForm);
+        payload.set('replyto', payload.get('Email'));
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(contactForm),
+          body: payload,
           signal: abort.signal
         });
         const reply = await res.json().catch(() => ({}));
@@ -1300,7 +1303,7 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
           throw new Error('Request failed');
         }
       } catch (err) {
-        // FormSubmit is down: let the visitor send the same details by WhatsApp or email
+        // form service is down: let the visitor send the same details by WhatsApp or email
         const data = new FormData(contactForm);
         const labels = ['Name', 'Company', 'Email', 'Service', 'Message'];
         const lines = ['Name', 'Company', 'Email', 'Service', 'Message'].map((k, i) => labels[i] + ': ' + (data.get(k) || ''));
