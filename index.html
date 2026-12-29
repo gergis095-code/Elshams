@@ -1147,7 +1147,11 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
         </div>
         <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send inquiry</button>
         <p class="form-success" style="display:none;font-size:13.5px;color:var(--ink-2);">Thanks — your inquiry is on its way. We'll get back to you shortly.</p>
-        <p class="form-error" style="display:none;font-size:13.5px;color:var(--madder);">Something went wrong sending that — please try again, or call us directly.</p>
+        <p class="form-error" style="display:none;font-size:13.5px;color:var(--madder);">The form couldn't send just now. Your message is still here. Tap below to send it to us another way.</p>
+        <div class="form-fallback" style="display:none;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" data-send="wa" href="https://wa.me/201287916000" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn btn-primary" data-send="mail" href="mailto:Info@elshams.org">Send by email</a>
+        </div>
       </form>
     </div>
     <div class="map-embed" data-reveal>
@@ -1269,18 +1273,25 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const successMsg = contactForm.querySelector('.form-success');
       const errorMsg = contactForm.querySelector('.form-error');
+      const fallback = contactForm.querySelector('.form-fallback');
+      fallback.style.display = 'none';
       successMsg.style.display = 'none';
       errorMsg.style.display = 'none';
       const originalLabel = submitBtn.textContent;
       submitBtn.textContent = 'Sending…';
       submitBtn.disabled = true;
+      // give up after 20s so the button never hangs when FormSubmit is slow
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 20000);
       try {
         const res = await fetch('https://formsubmit.co/ajax/gergis095@gmail.com', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(contactForm)
+          body: new FormData(contactForm),
+          signal: abort.signal
         });
-        if (res.ok) {
+        const reply = await res.json().catch(() => ({}));
+        if (res.ok && String(reply.success) !== 'false') {
           if (typeof window.gtag === 'function') { gtag('event', 'generate_lead', { form_language: 'en', page_path: location.pathname }); }
           successMsg.style.display = 'block';
           submitBtn.textContent = 'Inquiry sent';
@@ -1289,9 +1300,19 @@ Today, Gergis Shawky, Owner and Commercial Manager at El Shams, contributes to t
           throw new Error('Request failed');
         }
       } catch (err) {
+        // FormSubmit is down: let the visitor send the same details by WhatsApp or email
+        const data = new FormData(contactForm);
+        const labels = ['Name', 'Company', 'Email', 'Service', 'Message'];
+        const lines = ['Name', 'Company', 'Email', 'Service', 'Message'].map((k, i) => labels[i] + ': ' + (data.get(k) || ''));
+        const text = encodeURIComponent(['Hello El Shams, I would like a quote.', ...lines].join('\r\n'));
+        fallback.querySelector('[data-send="wa"]').href = 'https://wa.me/201287916000?text=' + text;
+        fallback.querySelector('[data-send="mail"]').href = 'mailto:Info@elshams.org?subject=' + encodeURIComponent('New inquiry from elshams.org') + '&body=' + text;
         errorMsg.style.display = 'block';
+        fallback.style.display = 'flex';
         submitBtn.textContent = originalLabel;
         submitBtn.disabled = false;
+      } finally {
+        clearTimeout(timer);
       }
     });
   }
